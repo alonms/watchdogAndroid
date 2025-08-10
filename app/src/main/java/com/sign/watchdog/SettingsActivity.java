@@ -87,7 +87,8 @@ public class SettingsActivity extends AppCompatActivity  {
 
 
     private void deploy() {
-        String urlString = "https://galaxy.signage.me/deploy/deploy.html";
+        //String urlString = "https://galaxy.signage.me/deploy/deploy.html";
+        String urlString = "https://dev.signage.me/deploy/deploy.html";
         Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse(urlString));
         intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         intent.setPackage("com.android.chrome");

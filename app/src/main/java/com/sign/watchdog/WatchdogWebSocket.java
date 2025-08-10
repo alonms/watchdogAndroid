@@ -79,7 +79,7 @@ public class WatchdogWebSocket extends WebSocketServer {
             Log.d("WebSocketServer", "onMessage=" + command);
             if (command.equals("start")) {
                 JSONObject data = new JSONObject();
-                data.put("native", BuildConfig.VERSION_NAME);
+                data.put("native", "1.6"); // BuildConfig.VERSION_NAME);
                 result = getResult(receivedMessage, data.toString());
                 conn.send(result.toString());
             } else if (command.equals("ping")) {
@@ -130,8 +130,8 @@ public class WatchdogWebSocket extends WebSocketServer {
             Intent intent2 = new Intent();
             intent2.setAction(Intent.ACTION_VIEW);
             intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
-            intent2.setData(Uri.parse("https://galaxy.signage.me/installplayer/"));
-            //intent2.setData(Uri.parse("https://dev.signage.me/installplayer/"));
+            //intent2.setData(Uri.parse("https://galaxy.signage.me/installplayer/"));
+            intent2.setData(Uri.parse("https://dev.signage.me/installplayer/"));
             mContext.startActivity(intent2);
         } catch (Exception e) {
             Log.e("Watchdog", e.getMessage());
